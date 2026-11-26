@@ -331,7 +331,7 @@
   }
 
   .btn-outline {
-    @apply border border-brand-navy/15 bg-white text-brand-navy hover:border-brand-blue hover:text-brand-blue focus-visible:ring-brand-blue;
+    @apply border border-brand-navy/15 bg-transparent text-brand-navy hover:border-brand-blue hover:text-brand-blue focus-visible:ring-current;
   }
 
   .btn-ghost {
