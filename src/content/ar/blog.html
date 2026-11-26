@@ -1,0 +1,73 @@
+<section class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-blue-700 to-brand-navy text-white">
+  <div class="absolute inset-0 opacity-20" aria-hidden="true" style="background-image: radial-gradient(circle at 20% 20%, rgba(54,196,223,.45), transparent 35%), radial-gradient(circle at 80% 10%, rgba(233,83,160,.35), transparent 30%);"></div>
+  <div class="container-page relative grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:py-28">
+    <div class="max-w-2xl">
+      <span class="eyebrow text-brand-cyan">مدونة ورؤى</span>
+      <h1 class="display-1 mt-4 text-white">رؤى للتعلم الرقمي.</h1>
+      <p class="lead mt-5 text-white/80">
+        قوائم المقالات أدناه محتوى توضيحي. المقالات وال مؤلفون والتواريخ المعتمدة بانتظار المراجعة.
+      </p>
+      <p class="mt-4 text-sm text-white/60">نص البطل والصور مؤقتة بانتظار الاعتماد.</p>
+    </div>
+    <div class="card border-white/10 bg-white/5 p-4 text-white/70 backdrop-blur">
+      <div class="aspect-[4/3] rounded-2xl bg-white/10 p-6">
+        <div class="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-white/25 text-center">
+          <span class="text-sm font-semibold">عنصر نائب لصورة بطل المدونة</span>
+          <span class="mt-2 text-xs text-white/60">يتطلب أصلاً معتمداً.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-page">
+    <div id="featured-article"></div>
+    <div class="mt-10 max-w-3xl">
+      <span class="eyebrow">بحث وتصفية</span>
+      <h2 class="display-2 mt-3">ابحث عن المقالات.</h2>
+      <p class="lead mt-3">البحث والتصفية ينطبقان على مقالات توضيحية فقط.</p>
+    </div>
+    <div class="mt-6 flex flex-col gap-4">
+      <label class="sr-only" for="blog-search">بحث في المقالات</label>
+      <input id="blog-search" class="form-input" type="search" placeholder="بحث حسب العنوان أو المقتطف" />
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="فئات المقالات">
+        <button type="button" data-blog-filter="all" class="chip" aria-pressed="true">الكل</button>
+        <button type="button" data-blog-filter="Learning" class="chip" aria-pressed="false">تعلم</button>
+        <button type="button" data-blog-filter="Resources" class="chip" aria-pressed="false">موارد</button>
+        <button type="button" data-blog-filter="Technology" class="chip" aria-pressed="false">تقنية</button>
+      </div>
+    </div>
+    <div id="blog-grid" class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+    <div id="blog-empty" class="hidden mt-8 card p-6 text-center text-slate-600">لا توجد مقالات مطابقة للبحث أو الفئة المحددة.</div>
+    <div class="mt-8 flex justify-center">
+      <button type="button" id="load-more" class="btn btn-outline font-arabic">تحميل المزيد</button>
+    </div>
+  </div>
+</section>
+
+<section class="bg-brand-navy text-white">
+  <div class="container-page py-16 sm:py-20">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow text-brand-cyan">النشرة</span>
+        <h2 class="display-2 mt-3 text-white">ابقَ على اطلاع.</h2>
+        <p class="lead mt-3 text-white/75">نموذج اشتراك تجريبي فقط. لا يتم إرسال أي بيانات حتى يتم ربط تكامل معتمد.</p>
+      </div>
+      <form class="card bg-white p-6 text-brand-navy" data-newsletter-form data-msg-invalid="يرجى إدخال عنوان بريد إلكتروني صالح." data-msg-demo="تجريبي فقط — لم يتم إنشاء أي اشتراك.">
+        <label class="form-label" for="newsletter-email">البريد الإلكتروني</label>
+        <div class="mt-2 flex flex-col gap-2 sm:flex-row">
+          <input id="newsletter-email" class="form-input" type="email" required placeholder="name@example.com" />
+          <button class="btn btn-primary sm:w-auto font-arabic" type="submit">اشترك</button>
+        </div>
+        <p class="form-message mt-3 hidden text-sm" data-newsletter-message aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="../assets/js/blog.js"></script>
+'@;
+# fix typo line
+$content = $content -replace 'المقالات وال auteurs\? والتواريخ المعتمدة بانتظار المراجعة.','المقالات وال مؤلفون والتواريخ المعتمدة بانتظار المراجعة.'
+Write-Host "done"
