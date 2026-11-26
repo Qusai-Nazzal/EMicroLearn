@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{LANG}}" dir="{{DIR}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}}</title>
+    <meta name="description" content="{{DESCRIPTION}}" />
+    {{CANONICAL}}
+    {{HREFLANG}}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MICRO LEARN" />
+    <meta property="og:title" content="{{OG_TITLE}}" />
+    <meta property="og:description" content="{{OG_DESCRIPTION}}" />
+    <meta property="og:locale" content="{{OG_LOCALE}}" />
+    <meta property="og:locale:alternate" content="{{OG_LOCALE_ALT}}" />
+    <meta name="theme-color" content="#10243D" />
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+    {{FONT_PRELOADS}}
+    <link rel="stylesheet" href="../assets/css/main.css" />
+    <script type="application/json" id="site-search-index">{{SEARCH_INDEX}}</script>
+    <script type="module" src="../assets/js/main.js"></script>
+  </head>
+  <body>
+    {{HEADER}}
+    {{BREADCRUMBS}}
+    <main id="main">
+      {{CONTENT}}
+    </main>
+    {{FOOTER}}
+  </body>
+</html>
