@@ -16,6 +16,7 @@ function focusFirstInvalid(form) {
 
 export function initForms() {
   document.querySelectorAll('[data-demo-form]').forEach((form) => {
+    form.noValidate = true;
     const note = form.querySelector('[data-form-message]');
 
     form.addEventListener('submit', (event) => {
@@ -45,6 +46,7 @@ export function initForms() {
   });
 
   document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
+    form.noValidate = true;
     const note = form.querySelector('[data-newsletter-message]');
     const email = form.querySelector('input[type="email"]');
 

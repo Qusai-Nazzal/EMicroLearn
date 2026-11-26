@@ -1,0 +1,150 @@
+<nav aria-label="Breadcrumb" class="border-b border-brand-navy/5 bg-white">
+  <div class="container-page py-3">
+    <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a class="hover:text-brand-blue" href="./index.html">الرئيسية</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="text-brand-navy" aria-current="page">تواصل معنا</li>
+    </ol>
+  </div>
+</nav>
+
+<section class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-blue-700 to-brand-navy text-white">
+  <div class="absolute inset-0 opacity-20" aria-hidden="true" style="background-image: radial-gradient(circle at 20% 20%, rgba(54,196,223,.45), transparent 35%), radial-gradient(circle at 80% 10%, rgba(233,83,160,.35), transparent 30%);"></div>
+  <div class="container-page relative grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:py-28">
+    <div class="max-w-2xl">
+      <span class="eyebrow text-brand-cyan">تواصل معنا</span>
+      <h1 class="display-1 mt-4 text-white">تواصل مع الفريق.</h1>
+      <p class="lead mt-5 text-white/80">
+        تفاصيل الاتصال ومعالجة النموذج عناصر نائبة موثقة إلى أن يتم توفير معلومات معتمدة وتكامل خلفي.
+      </p>
+      <p class="mt-4 text-sm text-white/60">نص البطل والصور مؤقتة بانتظار الاعتماد.</p>
+    </div>
+    <div class="card border-white/10 bg-white/5 p-4 text-white/70 backdrop-blur">
+      <div class="aspect-[4/3] rounded-2xl bg-white/10 p-6">
+        <div class="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-white/25 text-center">
+          <span class="text-sm font-semibold">عنصر نائب لصورة بطل التواصل</span>
+          <span class="mt-2 text-xs text-white/60">يتطلب أصلاً معتمداً.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-page">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="card p-6">
+        <h3 class="font-display text-lg font-bold text-brand-navy">البريد الإلكتروني</h3>
+        <p class="mt-2 text-sm text-slate-600">info@example.com [عنصر نائب]</p>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-display text-lg font-bold text-brand-navy">الهاتف</h3>
+        <p class="mt-2 text-sm text-slate-600">+000 000 0000 [عنصر نائب]</p>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-display text-lg font-bold text-brand-navy">العنوان</h3>
+        <p class="mt-2 text-sm text-slate-600">العنوان بانتظار الاعتماد</p>
+      </div>
+      <div class="card p-6">
+        <h3 class="font-display text-lg font-bold text-brand-navy">ساعات العمل</h3>
+        <p class="mt-2 text-sm text-slate-600">ساعات العمل بانتظار الاعتماد</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-brand-soft">
+  <div class="container-page py-16 sm:py-20">
+    <div class="grid gap-8 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow">نموذج الاتصال</span>
+        <h2 class="display-2 mt-3">أرسل رسالة.</h2>
+        <p class="lead mt-3">يتحقق النموذج من الإدخال في المتصفح. رسائل Demo توضح صراحة أن أي بيانات لا تُرسل.</p>
+        <form class="card mt-6 bg-white p-6" data-demo-form data-msg-invalid="يرجى إكمال الحقول المطلوبة." data-msg-success="تجريبي فقط — لم يتم إرسال أي رسالة.">
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="form-label" for="contact-name">الاسم</label>
+              <input id="contact-name" class="form-input" type="text" required autocomplete="name" />
+            </div>
+            <div>
+              <label class="form-label" for="contact-email">البريد الإلكتروني</label>
+              <input id="contact-email" class="form-input" type="email" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="mt-4">
+            <label class="form-label" for="contact-subject">الموضوع</label>
+            <select id="contact-subject" class="form-input" required>
+              <option value="">اختر موضوعاً</option>
+              <option value="general">استفسار عام</option>
+              <option value="services">الخدمات</option>
+              <option value="partnership">شراكة</option>
+              <option value="support">دعم</option>
+            </select>
+          </div>
+          <div class="mt-4">
+            <label class="form-label" for="contact-message">الرسالة</label>
+            <textarea id="contact-message" class="form-input" rows="5" required></textarea>
+          </div>
+          <div class="mt-4 rounded-2xl border border-dashed border-brand-navy/15 bg-brand-soft p-4 text-sm text-slate-600">
+            عنصر نائب لـ reCAPTCHA — بانتظار مفاتيح رسمية وتكامل. لا يتم تنفيذ أي تحقق.
+          </div>
+          <button class="btn btn-primary mt-6 font-arabic" type="submit">إرسال الرسالة</button>
+          <p class="form-message mt-3 hidden text-sm" data-form-message aria-live="polite"></p>
+        </form>
+      </div>
+      <div>
+        <span class="eyebrow">الموقع</span>
+        <h2 class="display-2 mt-3">موقع المكتب.</h2>
+        <p class="lead mt-3">لا توجد بيانات عنوان أو إحداثيات معتمدة. لا يتم استخدام خريطة مزيفة.</p>
+        <div class="card mt-6 flex aspect-[4/3] items-center justify-center p-6 text-center text-sm text-slate-500">
+          عنصر نائب للخريطة — بانتظار بيانات عنوان وموقع معتمدة
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-page">
+    <div class="max-w-3xl">
+      <span class="eyebrow">الأسئلة الشائعة</span>
+      <h2 class="display-2 mt-3">الأسئلة المتكررة.</h2>
+      <p class="lead mt-3">محتوى FAQ عنصر نائب بانتظار معلومات دعم معتمدة.</p>
+    </div>
+    <div class="mt-8 space-y-3" data-accordion>
+      <details class="card p-4">
+        <summary class="cursor-pointer font-semibold text-brand-navy">كيف أتواصل مع الفريق؟</summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">تفاصيل الاتصال عناصر نائبة بانتظار الاعتماد.</p>
+      </details>
+      <details class="card p-4">
+        <summary class="cursor-pointer font-semibold text-brand-navy">متى ستكون تفاصيل الاتصال متاحة؟</summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">ستحل معلومات الاتصال المعتمدة محل العناصر النائبة قبل الإطلاق.</p>
+      </details>
+      <details class="card p-4">
+        <summary class="cursor-pointer font-semibold text-brand-navy">هل نموذج الاتصال متصلاً؟</summary>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">لا. النموذج تجريبي frontend ولا يرسل بيانات.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="bg-brand-navy text-white">
+  <div class="container-page py-16 sm:py-20">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow text-brand-cyan">ابدأ</span>
+        <h2 class="display-2 mt-3 text-white">هل تحتاج دعماً مباشراً؟</h2>
+        <p class="lead mt-3 text-white/75">استخدم نموذج الاتصال لأغراض توضيحية. ستحل القنوات المعتمدة محل العناصر النائبة.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a class="btn btn-primary font-arabic" href="./contact.html">
+          تواصل معنا
+          <svg class="h-4 w-4 rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline border-white/30 text-white hover:bg-white/10 font-arabic" href="./services.html">العودة إلى الخدمات</a>
+      </div>
+    </div>
+  </div>
+</section>
+'@;
+Write-Host "done"
