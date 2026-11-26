@@ -1,0 +1,188 @@
+<section class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-blue-700 to-brand-navy text-white">
+  <div class="absolute inset-0 opacity-20" aria-hidden="true" style="background-image: radial-gradient(circle at 20% 20%, rgba(54,196,223,.45), transparent 35%), radial-gradient(circle at 80% 10%, rgba(233,83,160,.35), transparent 30%);"></div>
+  <div class="container-page relative grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:py-28">
+    <div class="max-w-2xl">
+      <span class="eyebrow text-brand-cyan">Photo Gallery</span>
+      <h1 class="display-1 mt-4 text-white">Gallery of learning moments.</h1>
+      <p class="lead mt-5 text-white/80">
+        Gallery items below are placeholders pending approved photography. No placeholder is presented as an actual EMicroLearn event or activity.
+      </p>
+      <p class="mt-4 text-sm text-white/60">Hero copy and imagery are placeholders pending approval.</p>
+    </div>
+    <div class="card border-white/10 bg-white/5 p-4 text-white/70 backdrop-blur">
+      <div class="aspect-[4/3] rounded-2xl bg-white/10 p-6">
+        <div class="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-white/25 text-center">
+          <span class="text-sm font-semibold">Gallery hero image placeholder</span>
+          <span class="mt-2 text-xs text-white/60">Approved original photography required.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-page">
+    <div class="max-w-3xl">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="display-2 mt-3">Browse by category.</h2>
+      <p class="lead mt-3">All images are documented placeholders pending approved photography.</p>
+    </div>
+    <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Gallery categories">
+      <button type="button" data-gallery-filter="all" class="chip" aria-pressed="true">All</button>
+      <button type="button" data-gallery-filter="Classroom" class="chip" aria-pressed="false">Classroom</button>
+      <button type="button" data-gallery-filter="Events" class="chip" aria-pressed="false">Events</button>
+      <button type="button" data-gallery-filter="Resources" class="chip" aria-pressed="false">Resources</button>
+    </div>
+    <div id="gallery-grid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+  </div>
+</section>
+
+<div id="lightbox" class="fixed inset-0 z-[90] hidden" aria-hidden="true">
+  <div class="absolute inset-0 bg-brand-navy/80 backdrop-blur-sm" data-lightbox-close></div>
+  <div class="relative mx-auto mt-10 w-[calc(100%-2rem)] max-w-4xl rounded-3xl bg-white p-4 shadow-card sm:mt-16 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2 id="lightbox-title" class="font-display text-xl font-bold text-brand-navy" data-lightbox-title>Placeholder image</h2>
+        <p class="mt-1 text-sm text-slate-500" data-lightbox-category></p>
+      </div>
+      <button type="button" class="icon-btn shrink-0" data-lightbox-close aria-label="Close image preview">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="mt-4 aspect-[4/3] rounded-2xl bg-gradient-to-br from-brand-soft to-white p-6">
+      <div class="flex h-full items-center justify-center rounded-xl border border-dashed border-brand-navy/15 text-center text-sm text-slate-500" data-lightbox-visual>
+        Placeholder image pending approval
+      </div>
+    </div>
+    <p class="mt-4 text-sm leading-relaxed text-slate-600" data-lightbox-description></p>
+    <div class="mt-4 flex justify-center gap-3">
+      <button type="button" class="btn btn-outline" data-lightbox-prev aria-label="Previous image">Previous</button>
+      <button type="button" class="btn btn-outline" data-lightbox-next aria-label="Next image">Next</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const items = [
+      { title: 'Gallery Placeholder 1', category: 'Classroom', description: 'Placeholder image pending approval. Not an actual EMicroLearn event or activity.' },
+      { title: 'Gallery Placeholder 2', category: 'Events', description: 'Placeholder image pending approval. Not an actual EMicroLearn event or activity.' },
+      { title: 'Gallery Placeholder 3', category: 'Resources', description: 'Placeholder image pending approval. Not an actual EMicroLearn event or activity.' },
+      { title: 'Gallery Placeholder 4', category: 'Classroom', description: 'Placeholder image pending approval. Not an actual EMicroLearn event or activity.' },
+      { title: 'Gallery Placeholder 5', category: 'Events', description: 'Placeholder image pending approval. Not an actual EMicroLearn event or activity.' },
+      { title: 'Gallery Placeholder 6', category: 'Resources', description: 'Placeholder image pending approval. Not an actual EMicroLearn event or activity.' }
+    ];
+
+    const grid = document.getElementById('gallery-grid');
+    const lightbox = document.getElementById('lightbox');
+    const titleEl = lightbox.querySelector('[data-lightbox-title]');
+    const categoryEl = lightbox.querySelector('[data-lightbox-category]');
+    const descriptionEl = lightbox.querySelector('[data-lightbox-description]');
+    const visualEl = lightbox.querySelector('[data-lightbox-visual]');
+    const filterButtons = Array.from(document.querySelectorAll('[data-gallery-filter]'));
+    const prevButton = lightbox.querySelector('[data-lightbox-prev]');
+    const nextButton = lightbox.querySelector('[data-lightbox-next]');
+    const closeButtons = Array.from(lightbox.querySelectorAll('[data-lightbox-close]'));
+    let activeCategory = 'all';
+    let currentIndex = 0;
+    let visibleItems = items.slice();
+    let lastFocused = null;
+
+    function renderGrid() {
+      visibleItems = items.filter((item) => activeCategory === 'all' || item.category === activeCategory);
+      grid.innerHTML = visibleItems.map((item, index) => {
+        return '<button type="button" class="card group overflow-hidden p-0 text-start" data-gallery-open="' + index + '" aria-label="Open image preview: ' + item.title + '">' +
+          '<div class="aspect-[4/3] bg-gradient-to-br from-brand-soft to-white"></div>' +
+          '<div class="p-4">' +
+          '<p class="text-sm font-semibold text-brand-navy">' + item.title + '</p>' +
+          '<p class="mt-1 text-xs text-slate-500">' + item.category + ' · Placeholder image pending approval</p>' +
+          '</div>' +
+          '</button>';
+      }).join('');
+
+      filterButtons.forEach((button) => {
+        const isActive = button.dataset.galleryFilter === activeCategory;
+        button.setAttribute('aria-pressed', String(isActive));
+        button.classList.toggle('border-brand-blue', isActive);
+        button.classList.toggle('text-brand-blue', isActive);
+      });
+
+      grid.querySelectorAll('[data-gallery-open]').forEach((button) => {
+        button.addEventListener('click', () => openLightbox(Number(button.dataset.galleryOpen)));
+      });
+    }
+
+    function updateLightbox() {
+      const item = visibleItems[currentIndex];
+      if (!item) return;
+      titleEl.textContent = item.title;
+      categoryEl.textContent = item.category + ' · Placeholder image pending approval';
+      descriptionEl.textContent = item.description;
+      visualEl.textContent = item.title + ' — placeholder image pending approval';
+    }
+
+    function openLightbox(index) {
+      if (visibleItems.length === 0) return;
+      lastFocused = document.activeElement;
+      currentIndex = (index + visibleItems.length) % visibleItems.length;
+      updateLightbox();
+      lightbox.classList.remove('hidden');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      prevButton.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocused instanceof HTMLElement) lastFocused.focus();
+    }
+
+    function move(step) {
+      if (visibleItems.length === 0) return;
+      currentIndex = (currentIndex + step + visibleItems.length) % visibleItems.length;
+      updateLightbox();
+    }
+
+    prevButton.addEventListener('click', () => move(-1));
+    nextButton.addEventListener('click', () => move(1));
+    closeButtons.forEach((button) => button.addEventListener('click', closeLightbox));
+
+    lightbox.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeLightbox();
+      if (event.key === 'ArrowLeft') move(-1);
+      if (event.key === 'ArrowRight') move(1);
+    });
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.galleryFilter;
+        renderGrid();
+      });
+    });
+
+    renderGrid();
+  })();
+</script>
+
+<section class="bg-brand-navy text-white">
+  <div class="container-page py-16 sm:py-20">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow text-brand-cyan">Request images</span>
+        <h2 class="display-2 mt-3 text-white">Need approved photography?</h2>
+        <p class="lead mt-3 text-white/75">Contact the team to supply approved event and activity images.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a class="btn btn-primary" href="./contact.html">
+          Contact us
+          <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline border-white/30 text-white hover:bg-white/10" href="./services.html">Back to services</a>
+      </div>
+    </div>
+  </div>
+</section>
+'@;
+Write-Host "done"
