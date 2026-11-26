@@ -1,0 +1,53 @@
+<nav aria-label="Breadcrumb" class="border-b border-brand-navy/5 bg-white">
+  <div class="container-page py-3">
+    <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-500">
+      <li><a class="hover:text-brand-blue" href="./index.html">الرئيسية</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a class="hover:text-brand-blue" href="./blog.html">مدونة ورؤى</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="text-brand-navy" aria-current="page" id="article-breadcrumb">مقال نموذجي</li>
+    </ol>
+  </div>
+</nav>
+
+<section class="section">
+  <div class="container-page">
+    <div class="mx-auto max-w-3xl">
+      <span class="eyebrow" id="article-category">فئة</span>
+      <h1 class="display-2 mt-3" id="article-title">مقال نموذجي</h1>
+      <p class="mt-3 text-sm text-slate-500">
+        <span id="article-author">المؤلف بانتظار الاعتماد</span>
+        <span aria-hidden="true"> · </span>
+        <span id="article-date">تاريخ النشر بانتظار الاعتماد</span>
+      </p>
+      <div class="mt-8 aspect-[16/9] rounded-3xl bg-gradient-to-br from-brand-soft to-white"></div>
+      <div id="article-content" class="mt-8"></div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <button type="button" class="btn btn-outline font-arabic" disabled aria-disabled="true" title="وجهة المشاركة بانتظار الاعتماد">مشاركة على Facebook</button>
+        <button type="button" class="btn btn-outline font-arabic" disabled aria-disabled="true" title="وجهة المشاركة بانتظار الاعتماد">مشاركة على LinkedIn</button>
+        <button type="button" class="btn btn-outline font-arabic" disabled aria-disabled="true" title="وجهة المشاركة بانتظار الاعتماد">نسخ الرابط</button>
+      </div>
+      <div class="mt-8">
+        <a class="btn btn-outline font-arabic" href="./blog.html">
+          <svg class="h-4 w-4 rotate-180 rtl:rotate-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          العودة إلى المدونة
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-brand-soft">
+  <div class="container-page py-16 sm:py-20">
+    <div class="max-w-3xl">
+      <span class="eyebrow">مقالات ذات صلة</span>
+      <h2 class="display-2 mt-3">تابع القراءة.</h2>
+      <p class="lead mt-3">بطاقات المقالات ذات الصلة محتوى توضيحي.</p>
+    </div>
+    <div id="related-articles" class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+  </div>
+</section>
+
+<script type="module" src="../assets/js/article.js"></script>
+'@;
+Write-Host "done"
