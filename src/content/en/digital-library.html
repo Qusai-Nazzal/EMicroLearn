@@ -1,0 +1,140 @@
+<section class="relative overflow-hidden bg-gradient-to-br from-brand-navy via-brand-blue-700 to-brand-navy text-white">
+  <div class="absolute inset-0 opacity-20" aria-hidden="true" style="background-image: radial-gradient(circle at 20% 20%, rgba(54,196,223,.45), transparent 35%), radial-gradient(circle at 80% 10%, rgba(233,83,160,.35), transparent 30%);"></div>
+  <div class="container-page relative grid items-center gap-10 py-16 sm:py-20 lg:grid-cols-2 lg:py-28">
+    <div class="max-w-2xl">
+      <span class="eyebrow text-brand-cyan">Digital Library</span>
+      <h1 class="display-1 mt-4 text-white">A searchable digital library.</h1>
+      <p class="lead mt-5 text-white/80">
+        Browse sample resources by title, description, and category. Resource files, metadata, and approved content are pending review.
+      </p>
+      <p class="mt-4 text-sm text-white/60">Hero copy and imagery are placeholders pending approval.</p>
+    </div>
+    <div class="card border-white/10 bg-white/5 p-4 text-white/70 backdrop-blur">
+      <div class="aspect-[4/3] rounded-2xl bg-white/10 p-6">
+        <div class="flex h-full flex-col items-center justify-center rounded-xl border border-dashed border-white/25 text-center">
+          <span class="text-sm font-semibold">Digital library hero image placeholder</span>
+          <span class="mt-2 text-xs text-white/60">Approved original artwork required.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-page">
+    <div class="max-w-3xl">
+      <span class="eyebrow">Search and filter</span>
+      <h2 class="display-2 mt-3">Find resources.</h2>
+      <p class="lead mt-3">Search and filters apply to demonstration resources only. No downloadable files are claimed to exist.</p>
+    </div>
+    <div class="mt-8 flex flex-col gap-4">
+      <label class="sr-only" for="library-search">Search resources</label>
+      <input id="library-search" class="form-input" type="search" placeholder="Search by title or description" />
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Resource categories">
+        <button type="button" data-filter="all" class="chip" aria-pressed="true">All</button>
+        <button type="button" data-filter="Books" class="chip" aria-pressed="false">Books</button>
+        <button type="button" data-filter="Worksheets" class="chip" aria-pressed="false">Worksheets</button>
+        <button type="button" data-filter="Videos" class="chip" aria-pressed="false">Videos</button>
+        <button type="button" data-filter="Activities" class="chip" aria-pressed="false">Activities</button>
+        <button type="button" data-clear class="btn btn-outline btn-sm">Clear filters</button>
+      </div>
+    </div>
+    <div id="library-grid" class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3" aria-live="polite"></div>
+    <div id="library-empty" class="hidden mt-8 card p-6 text-center text-slate-600">
+      No resources match your search or selected category.
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const resources = [
+      { title: 'Sample Resource 1', category: 'Books', type: 'Document', description: 'Demonstration resource description pending approval.' },
+      { title: 'Sample Resource 2', category: 'Worksheets', type: 'Worksheet', description: 'Demonstration resource description pending approval.' },
+      { title: 'Sample Resource 3', category: 'Videos', type: 'Video', description: 'Demonstration resource description pending approval.' },
+      { title: 'Sample Resource 4', category: 'Activities', type: 'Activity', description: 'Demonstration resource description pending approval.' },
+      { title: 'Sample Resource 5', category: 'Books', type: 'Document', description: 'Demonstration resource description pending approval.' },
+      { title: 'Sample Resource 6', category: 'Worksheets', type: 'Worksheet', description: 'Demonstration resource description pending approval.' }
+    ];
+
+    const grid = document.getElementById('library-grid');
+    const empty = document.getElementById('library-empty');
+    const search = document.getElementById('library-search');
+    const clear = document.querySelector('[data-clear]');
+    const filters = Array.from(document.querySelectorAll('[data-filter]'));
+    let activeCategory = 'all';
+    let query = '';
+
+    function card(resource) {
+      return '<article class="card flex h-full flex-col p-6">' +
+        '<span class="chip">' + resource.category + '</span>' +
+        '<h3 class="mt-3 font-display text-lg font-bold text-brand-navy">' + resource.title + '</h3>' +
+        '<p class="mt-1 text-xs font-semibold uppercase tracking-wide text-slate-500">' + resource.type + '</p>' +
+        '<p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">' + resource.description + '</p>' +
+        '<p class="mt-4 text-xs text-slate-500">Resource details and files pending approval.</p>' +
+        '</article>';
+    }
+
+    function render() {
+      const normalizedQuery = query.trim().toLowerCase();
+      const visible = resources.filter((resource) => {
+        const matchesCategory = activeCategory === 'all' || resource.category === activeCategory;
+        const haystack = (resource.title + ' ' + resource.description).toLowerCase();
+        const matchesQuery = normalizedQuery === '' || haystack.includes(normalizedQuery);
+        return matchesCategory && matchesQuery;
+      });
+
+      grid.innerHTML = visible.map(card).join('');
+      empty.classList.toggle('hidden', visible.length !== 0);
+
+      filters.forEach((button) => {
+        const isActive = button.dataset.filter === activeCategory;
+        button.setAttribute('aria-pressed', String(isActive));
+        button.classList.toggle('border-brand-blue', isActive);
+        button.classList.toggle('text-brand-blue', isActive);
+      });
+    }
+
+    search?.addEventListener('input', (event) => {
+      query = event.target.value;
+      render();
+    });
+
+    filters.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.filter;
+        render();
+      });
+    });
+
+    clear?.addEventListener('click', () => {
+      activeCategory = 'all';
+      query = '';
+      if (search) search.value = '';
+      render();
+    });
+
+    render();
+  })();
+</script>
+
+<section class="bg-brand-navy text-white">
+  <div class="container-page py-16 sm:py-20">
+    <div class="grid items-center gap-8 lg:grid-cols-2">
+      <div>
+        <span class="eyebrow text-brand-cyan">Request resources</span>
+        <h2 class="display-2 mt-3 text-white">Need library support?</h2>
+        <p class="lead mt-3 text-white/75">Contact the team for approved resource lists and access details.</p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a class="btn btn-primary" href="./contact.html">
+          Contact us
+          <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-outline border-white/30 text-white hover:bg-white/10" href="./services.html">Back to services</a>
+      </div>
+    </div>
+  </div>
+</section>
+'@;
+Write-Host "done"
